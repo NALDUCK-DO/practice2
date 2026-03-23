@@ -1,1 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page Tutorial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#1a1a1a',
+                        darkCard: '#2d2d2d'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;700&display=swap');
+        body { font-family: 'Inter', 'Noto Sans KR', sans-serif; transition: background-color 0.3s, color 0.3s; }
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+        .video-container iframe, .video-container video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 8px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-darkBg dark:text-slate-100">
 
+    <nav class="fixed w-full z-50 bg-white/80 dark:bg-darkBg/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-700">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold tracking-tight">SwanTutorial</div>
+            <div class="flex gap-4 items-center">
+                <button id="langToggle" class="px-3 py-1 border border-slate-300 dark:border-slate-600 rounded text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    EN
+                </button>
+                <button id="themeToggle" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 18v1m9-9h1M4 12H3m15.364-6.364l.707-.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 4.343l.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z"></path></svg>
+                    <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-32 pb-16 px-6">
+        <div class="max-w-3xl mx-auto text-center">
+            <h1 id="heroTitle" class="text-4xl md:text-5xl font-bold mb-6 tracking-tight">한 번에 끝내는 랜딩 페이지 제작</h1>
+            <p id="heroDesc" class="text-lg text-slate-600 dark:text-slate-400 mb-10">초보자도 따라 할 수 있는 단계별 가이드로 당신만의 웹사이트를 완성하세요.</p>
+        </div>
+    </header>
+
+    <section class="max-w-5xl mx-auto px-6 mb-20">
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="space-y-4">
+                <h3 class="font-semibold text-slate-500" data-ko="소개 영상 (Local Assets)" data-en="Intro Video (Local Assets)">소개 영상 (Local Assets)</h3>
+                <div class="video-container shadow-xl">
+                    <video controls>
+                        <source src="assets/pinkswan_small.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <h3 class="font-semibold text-slate-500" data-ko="참고 가이드 (YouTube)" data-en="Reference Guide (YouTube)">참고 가이드 (YouTube)</h3>
+                <div class="video-container shadow-xl">
+                    <iframe src="https://www.youtube.com/embed/65B_GoV-qoE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-3xl mx-auto px-6 pb-32">
+        <div class="space-y-12">
+            <div class="relative pl-8 border-l-2 border-slate-200 dark:border-slate-700">
+                <span class="absolute -left-3 top-0 w-6 h-6 bg-blue-600 text-white text-xs flex items-center justify-center rounded-full font-bold">1</span>
+                <h2 class="text-2xl font-bold mb-4 step-title" data-ko="구조 기획하기" data-en="Planning Structure">구조 기획하기</h2>
+                <p class="mb-4 leading-relaxed opacity-80 step-content" 
+                   data-ko="랜딩 페이지의 핵심 메시지를 정하고 필요한 섹션(헤더, 특징, 비디오, 푸터)을 정의합니다." 
+                   data-en="Define the core message and necessary sections (Header, Features, Video, Footer).">
+                </p>
+                <div class="bg-slate-100 dark:bg-darkCard p-4 rounded-md text-sm font-mono border border-slate-200 dark:border-slate-600">
+                    <span class="text-blue-500">// 핵심 프롬프트</span><br>
+                    "초보자를 위한 미니멀한 튜토리얼 웹사이트 구조를 HTML5 섹션으로 기획해줘."
+                </div>
+            </div>
+
+            <div class="relative pl-8 border-l-2 border-slate-200 dark:border-slate-700">
+                <span class="absolute -left-3 top-0 w-6 h-6 bg-blue-600 text-white text-xs flex items-center justify-center rounded-full font-bold">2</span>
+                <h2 class="text-2xl font-bold mb-4 step-title" data-ko="디자인 및 스타일링" data-en="Design & Styling">디자인 및 스타일링</h2>
+                <p class="mb-4 leading-relaxed opacity-80 step-content" 
+                   data-ko="Tailwind CSS나 깔끔한 CSS를 사용하여 정돈된 인상을 줍니다. 불필요한 장식을 줄이고 여백을 충분히 활용하세요." 
+                   data-en="Use Tailwind CSS or clean CSS for a polished look. Minimize clutter and use white space effectively.">
+                </p>
+                <div class="bg-slate-100 dark:bg-darkCard p-4 rounded-md text-sm font-mono border border-slate-200 dark:border-slate-600">
+                    <span class="text-blue-500">// 핵심 프롬프트</span><br>
+                    "화이트와 그레이 톤의 깔끔하고 전문적인 디자인을 위한 Tailwind 설정을 알려줘."
+                </div>
+            </div>
+
+            <div class="relative pl-8 border-l-2 border-slate-200 dark:border-slate-700">
+                <span class="absolute -left-3 top-0 w-6 h-6 bg-blue-600 text-white text-xs flex items-center justify-center rounded-full font-bold">3</span>
+                <h2 class="text-2xl font-bold mb-4 step-title" data-ko="배포 및 공유" data-en="Deployment">배포 및 공유</h2>
+                <p class="mb-4 leading-relaxed opacity-80 step-content" 
+                   data-ko="작성한 코드를 GitHub 레포지토리에 업로드하고, GitHub Pages 설정을 통해 전 세계에 공개합니다." 
+                   data-en="Upload your code to a GitHub repository and publish it globally using GitHub Pages settings.">
+                </p>
+                <div class="bg-slate-100 dark:bg-darkCard p-4 rounded-md text-sm font-mono border border-slate-200 dark:border-slate-600">
+                    <span class="text-blue-500">// 핵심 프롬프트</span><br>
+                    "GitHub Pages에서 배포할 때 경로 문제가 생기지 않도록 index.html을 구성해줘."
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-slate-700 py-10 text-center text-slate-400 text-sm">
+        <p>© 2026 Landing Page Tutorial. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // --- Dark Mode Logic ---
+        const html = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            sunIcon.classList.toggle('hidden', !isDark);
+            moonIcon.classList.toggle('hidden', isDark);
+        });
+
+        // --- Language Toggle Logic ---
+        let currentLang = 'ko';
+        const langToggle = document.getElementById('langToggle');
+        
+        const content = {
+            ko: {
+                heroTitle: "한 번에 끝내는 랜딩 페이지 제작",
+                heroDesc: "초보자도 따라 할 수 있는 단계별 가이드로 당신만의 웹사이트를 완성하세요."
+            },
+            en: {
+                heroTitle: "Master Your Landing Page Creation",
+                heroDesc: "Follow our step-by-step guide designed for beginners to build your own professional website."
+            }
+        };
+
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'ko' ? 'en' : 'ko';
+            langToggle.innerText = currentLang === 'ko' ? 'EN' : 'KO';
+            
+            // Update Static Elements
+            document.getElementById('heroTitle').innerText = content[currentLang].heroTitle;
+            document.getElementById('heroDesc').innerText = content[currentLang].heroDesc;
+
+            // Update Elements with data attributes
+            document.querySelectorAll('[data-ko]').forEach(el => {
+                el.innerText = el.getAttribute(`data-${currentLang}`);
+            });
+        });
+    </script>
+</body>
+</html>
